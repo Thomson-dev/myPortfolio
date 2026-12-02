@@ -356,12 +356,12 @@ const ALL_PROJECTS: Project[] = [
   },
   {
     category: 'mobile',
-    title: 'Campus Fair',
-    desc: 'Built during UNILAG Hall Week — vendors get a short code (e.g. MK-2091) displayed at their booth, students type it in to save that vendor instantly, then browse their catalog and place orders after the fair. Features in-app chat, order tracking, and Paystack payments — all in a Flutter app backed by Node.js and Firebase.',
+    title: 'Classo',
+    desc: 'A smart student productivity app that helps university students manage their academic schedules and stay focused. Students can create and organize class timetables, track upcoming lectures, and automatically activate Do Not Disturb during scheduled class hours to minimize distractions — a simple, student-friendly way to stay organized, manage time better, and focus on what matters most: learning.',
     role: 'Mobile Developer', year: '2025',
-    tech: ['Flutter', 'Dart', 'Node.js', 'Firebase', 'MongoDB', 'Paystack'],
-    liveUrl: 'https://drive.google.com/drive/folders/1jDsMJ3nO742cU0sT4tTHZboGddId6UNG', githubUrl: 'https://github.com/Thomson-dev/campus-fair',
-    videoId: 'niP4OHlyp5I', portrait: true, icon: '🎪', color: '#7C3AED',
+    tech: ['Flutter', 'Dart', 'SQFlite'],
+    liveUrl: '#', githubUrl: 'https://github.com/Thomson-dev/classo',
+    videoId: 't8cpcfaX7QE', portrait: true, icon: '📚', color: '#7C3AED',
   },
   {
     category: 'mobile',
@@ -388,15 +388,6 @@ const ALL_PROJECTS: Project[] = [
     role: 'Backend Developer', year: '2025',
     tech: ['Java 21', 'Spring Boot', 'Spring Cloud', 'RabbitMQ', 'PostgreSQL', 'Paystack', 'JWT'],
     liveUrl: '#', githubUrl: 'https://github.com/Thomson-dev/Airsync', icon: '✈️', color: '#059669',
-  },
-  {
-    category: 'devops',
-    title: 'Campus Fair',
-    desc: 'Built during UNILAG Hall Week — vendors get a short code (e.g. MK-2091) displayed at their booth, students type it in the app to save that vendor instantly, then browse their catalog and place orders after the fair. Full order lifecycle (pending → confirmed → ready → delivered), in-app chat, Paystack payments with signature-verified webhooks, role-based access across students, vendors, and organizers, and an 8% platform fee split on every payout.',
-    role: 'Backend Developer', year: '2025',
-    tech: ['Flutter', 'Node.js', 'TypeScript', 'MongoDB', 'Firebase', 'Paystack', 'Cloudinary'],
-    liveUrl: '#', githubUrl: 'https://github.com/Thomson-dev/campus-fair',
-    videoId: 'niP4OHlyp5I', portrait: true, icon: '🎪', color: '#047857',
   },
   {
     category: 'devops',

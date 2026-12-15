@@ -1150,7 +1150,7 @@ export default function FolioGPT() {
 
             <h1 className="profile-name"> Thomson Onyedikachi</h1>
             <p className="sub-text-hero">
-              CS Student &amp; Software Engineer @ <span className="text-accent font-bold">UNILAG</span> — building microservices with Express.js/Spring Boot and mobile apps with Flutter.
+              CS Student &amp; Software Engineer @ <span className="text-accent font-bold">UNILAG</span>
             </p>
             <h2 className="help-text">What can I help you?</h2>
           </section>

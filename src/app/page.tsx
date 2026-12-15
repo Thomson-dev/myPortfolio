@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import Image from 'next/image';
 
 // ============================================================
 // BOT DATA
@@ -22,10 +23,6 @@ const BOT_SECTIONS = [
   {
     keys: ['project', 'work', 'portfolio'],
     type: 'projects',
-  },
-  {
-    keys: ['pricing', 'price', 'cost', 'package', 'rate'],
-    type: 'pricing',
   },
   {
     keys: ['faq', 'faqs', 'question', 'questions'],
@@ -68,10 +65,6 @@ const BOT_SECTIONS = [
     type: 'programming',
   },
   {
-    keys: ['communication', 'multilingual', 'speak', 'french', 'english', 'german', 'hindi', 'italian'],
-    type: 'communication',
-  },
-  {
     keys: ['home'],
     type: 'home_scroll',
   },
@@ -95,13 +88,11 @@ function getBotContent(type: string) {
     case 'hello':
       return 'Hello 👋 I Am Thomson.';
     case 'about':
-      return 'CS Student & Software Engineer @ UNILAG · I craft microservices with Express.js/Spring Boot and mobile apps with Flutter.';
+      return 'CS Student & Software Engineer @ UNILAG · I build backend services with Spring Boot and .NET, deploy them on AWS, and build mobile apps with Flutter.';
     case 'services':
-      return 'Experience innovative tools, smart strategies, and expert support—all designed to scale your business faster, smarter, and more efficiently than ever before.';
+      return 'I build backend systems and APIs with Spring Boot and .NET, design PostgreSQL data layers, deploy to AWS, and build mobile apps with Flutter. I\'m open to internships and collaborations.';
     case 'projects':
       return 'Here\'s what I\'ve been building. Let me walk you through my work.';
-    case 'pricing':
-      return 'Affordable pricing to kickstart your journey.';
     case 'faqs':
       return 'Frequently Asked Questions';
     case 'contact':
@@ -113,7 +104,7 @@ function getBotContent(type: string) {
     case 'education':
       return 'Here\'s my academic background — building the foundation for a career in software engineering.';
     case 'experience':
-      return 'Building a strong foundation through continuous learning. A journey of learning, growth, and creative discovery.';
+      return 'Here\'s the hands-on experience I\'ve gained so far — from freelance and internship work to hackathons and community.';
     case 'awards':
       return 'Proud to be a 2× Hackathon Winner — here\'s a look at the recognitions I\'ve earned so far.';
     case 'hobbies':
@@ -122,12 +113,10 @@ function getBotContent(type: string) {
       return 'Here\'s my full tech stack — from backend services to mobile apps and DevOps tooling.';
     case 'programming':
       return 'Here\'s my full tech stack — from backend services to mobile apps and DevOps tooling.';
-    case 'communication':
-      return 'Proficient in multiple languages, enabling effective communication across diverse cultures and environments.';
     case 'home_scroll':
       return 'You\'re on the home page. What would you like to know? Ask me about my about, services, projects, and more!';
     default:
-      return 'I\'m not sure about that. Try asking me about: about, services, projects, skills, pricing, contact, education, experience, awards, or hobbies.';
+      return 'I\'m not sure about that. Try asking me about: about, services, projects, skills, contact, education, experience, awards, or hobbies.';
   }
 }
 
@@ -306,21 +295,6 @@ function TypewriterText({ text, speed = 30 }: { text: string; speed?: number }) 
 }
 
 // ============================================================
-// DOT BAR (for programming/communication skills)
-// ============================================================
-function DotBar({ percent }: { percent: number }) {
-  const total = 10;
-  const active = Math.round((percent / 100) * total);
-  return (
-    <div className="dots-row">
-      {Array.from({ length: total }).map((_, i) => (
-        <div key={i} className={`dot${i < active ? ' active' : ''}`} />
-      ))}
-    </div>
-  );
-}
-
-// ============================================================
 // PROJECTS PANEL — tabbed by category
 // ============================================================
 type Project = {
@@ -334,7 +308,7 @@ const ALL_PROJECTS: Project[] = [
   {
     category: 'web',
     title: 'TraceLens',
-    desc: 'AI-powered invoice verification platform. Payees submit invoices through a secure portal, three ML models verify in under 15 seconds, and Squad by GTCO releases payment on approval.',
+    desc: 'Team project — I built the backend. An AI-powered invoice verification platform. Payees submit invoices through a secure portal, three ML models verify in under 15 seconds, and Squad by GTCO releases payment on approval.',
     role: 'Backend Developer', year: '2025',
     tech: ['Node.js', 'Python', 'FastAPI', 'MongoDB', 'EfficientNet-B3', 'ResNet50', 'Squad API', 'Cloudinary'],
     liveUrl: '#', githubUrl: 'https://github.com/ojayballer/TraceLens',
@@ -347,14 +321,6 @@ const ALL_PROJECTS: Project[] = [
     role: 'Frontend Developer', year: '2025',
     tech: ['React', 'Next.js', 'Tailwind CSS'],
     liveUrl: 'https://bluemore-delta.vercel.app/', githubUrl: 'https://github.com/Thomson-dev/BLUEMORE', image: '/project-bluermore.png', icon: '⛵', color: '#0EA5E9',
-  },
-  {
-    category: 'web',
-    title: 'Web Project 3',
-    desc: 'Add your project description here — what problem it solves, key features, and the impact it made.',
-    role: 'Full Stack Developer', year: '2025',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    liveUrl: '#', githubUrl: '#', icon: '💻', color: '#8B5CF6',
   },
   {
     category: 'mobile',
@@ -415,20 +381,12 @@ const ALL_PROJECTS: Project[] = [
     tech: ['React', '.NET', 'ASP.NET Core', 'PostgreSQL', 'Docker', 'AWS EC2', 'AWS RDS', 'AWS VPC', 'ALB'],
     liveUrl: '#', githubUrl: '#', image: '/project-taskflow.png', imageContain: true, icon: '✅', color: '#0F766E',
   },
-  {
-    category: 'devops',
-    title: 'DevOps Project 3',
-    desc: 'Add your project description here — what problem it solves, key features, and the impact it made.',
-    role: 'Backend / DevOps', year: '2025',
-    tech: ['Kubernetes', 'Spring Boot', 'Flyway', 'Resilience4J'],
-    liveUrl: '#', githubUrl: '#', icon: '⚙️', color: '#065F46',
-  },
 ];
 
 const CATEGORY_TABS: { key: Project['category']; label: string }[] = [
+  { key: 'devops', label: 'Backend & DevOps' },
   { key: 'web',    label: 'Web' },
   { key: 'mobile', label: 'Mobile' },
-  { key: 'devops', label: 'Backend & DevOps' },
 ];
 
 // Tilt a card slightly in 3D toward the mouse cursor (mouse only, not touch).
@@ -515,7 +473,7 @@ function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClos
 
 function ProjectsPanel({ onSend: _onSend }: { onSend: (t: string) => void }) {
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
-  const [activeTab, setActiveTab] = useState<Project['category']>('web');
+  const [activeTab, setActiveTab] = useState<Project['category']>('devops');
   const [idx, setIdx] = useState(0);
 
   const filtered = ALL_PROJECTS.filter(p => p.category === activeTab);
@@ -581,21 +539,24 @@ function ProjectsPanel({ onSend: _onSend }: { onSend: (t: string) => void }) {
             <div className="project-tech-tags">
               {current.tech.map(t => <span key={t} className="project-tech-tag">{t}</span>)}
             </div>
+            {(current.liveUrl !== '#' || current.githubUrl !== '#') && (
             <div className="project-links">
+              {current.liveUrl !== '#' && (
               <a href={current.liveUrl} className="project-link-btn project-link-live"
-                target={current.liveUrl !== '#' ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                onClick={e => current.liveUrl === '#' && e.preventDefault()}>
+                target="_blank" rel="noopener noreferrer">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 Live Preview
               </a>
+              )}
+              {current.githubUrl !== '#' && (
               <a href={current.githubUrl} className="project-link-btn project-link-github"
-                target="_blank" rel="noopener noreferrer"
-                onClick={e => current.githubUrl === '#' && e.preventDefault()}>
+                target="_blank" rel="noopener noreferrer">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 GitHub
               </a>
+              )}
             </div>
+            )}
           </div>
         </div>
       )}
@@ -632,11 +593,11 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
     case 'about':
       return (
         <>
-          <p className="resp-subtitle">I craft microservices with Express js & Spring Boot and build mobile experiences with Flutter — bridging backend reliability with smooth frontend design.</p>
+          <p className="resp-subtitle">I build backend services with Spring Boot and .NET, deploy them on AWS, and build mobile experiences with Flutter — bridging backend reliability with smooth frontend design.</p>
           <ul className="about-list">
             {[
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>, text: 'CS Student & Software Engineer @ University of Lagos (UNILAG)' },
-              { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>, text: 'Express js · Spring Boot · Microservices' },
+              { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>, text: 'Spring Boot · .NET · AWS · Microservices' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>, text: 'Flutter · Mobile Development' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M12 12v9"/></svg>, text: 'Open to Internships & Collaborations' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>, text: '230805075@live.unilag.edu.ng' },
@@ -653,31 +614,14 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
     case 'projects':
       return <ProjectsPanel onSend={onSend} />;
 
-    case 'pricing':
-      return (
-        <>
-          {[
-            { name: 'Basic Package', price: '$19/hr', items: ['Custom website design', 'Contact form integration', 'Product listing service', '1 month support'] },
-            { name: 'Standard Package', price: '$39/hr', items: ['Everything in the basic package', 'Advanced SEO optimization', 'Click funnel & CMS setup', 'Basic eCommerce functionality', '3 month support'] },
-            { name: 'Premium Package', price: '$59/hr', items: ['Everything in the basic package', 'Custom animation and interactions', 'Payment integration', 'Basic eCommerce functionality', '6 month support'] },
-          ].map((p) => (
-            <div className="plan-box" key={p.name}>
-              <p className="plan-title">{p.name}: <span>{p.price}</span></p>
-              <ul className="pricing-list">{p.items.map((item) => <li key={item}>{item}</li>)}</ul>
-            </div>
-          ))}
-          <p className="contact-cta">Let&apos;s connect to choose the best package for you, <button onClick={() => onSend('contact')}>contact me.</button></p>
-        </>
-      );
-
     case 'faqs':
       return (
         <>
           {[
-            { q: 'What services do you offer?', a: 'I offer UI/UX design, web development, app development, and digital marketing services tailored to your business needs.' },
-            { q: 'How long does a project take?', a: 'Timelines vary based on scope. A typical website takes 2–4 weeks, while complex apps may take 2–3 months.' },
-            { q: 'Do you work with clients worldwide?', a: 'Yes! I collaborate with clients across 24+ countries and am comfortable working across different time zones.' },
-            { q: 'What is your pricing structure?', a: 'I offer flexible packages starting at $19/hr. Ask me about pricing for a full breakdown.' },
+            { q: 'What do you build?', a: 'Backend services and REST APIs with Spring Boot and ASP.NET Core, PostgreSQL data layers, cloud deployments on AWS, and mobile apps with Flutter.' },
+            { q: 'Are you open to internships?', a: 'Yes — I\'m open to internships and collaborations, especially backend and cloud engineering roles.' },
+            { q: 'Where are you based?', a: 'Lagos, Nigeria. I\'m a Computer Science student at the University of Lagos (UNILAG).' },
+            { q: 'How can I reach you?', a: 'Type "contact" for my details, or use the message form to send me a note directly.' },
           ].map((f) => (
             <div className="faq-box" key={f.q}>
               <p className="faq-question">{f.q}</p>
@@ -703,12 +647,7 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
             <div><p>Location:</p><a href="#">Lagos, Nigeria</a></div>
           </div>
           <div className="social-links">
-            <a href="#" className="social-btn" onClick={(e) => e.preventDefault()} aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-            <a href="#" className="social-btn" onClick={(e) => e.preventDefault()} aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-            <a href="#" className="social-btn" onClick={(e) => e.preventDefault()} aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-            <a href="#" className="social-btn" onClick={(e) => e.preventDefault()} aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-            <a href="#" className="social-btn social-btn-text" onClick={(e) => e.preventDefault()} aria-label="Behance">Be</a>
-            <a href="#" className="social-btn" onClick={(e) => e.preventDefault()} aria-label="Dribbble"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></a>
+            <a href="https://github.com/Thomson-dev" className="social-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
           </div>
           <button className="next-project-btn" onClick={onOpenForm}>Send Me a Message »</button>
         </>
@@ -741,9 +680,10 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
       return (
         <>
           {[
-            { period: '2025 – Current', title: 'Lead Design Team', desc: 'Leading the design team at Envato to create innovative, user-focused digital experiences.' },
-            { period: '2020 – 2025', title: 'Senior Design & Development', desc: 'Led innovative design and development projects, creating intuitive digital experiences and high-performance products.' },
-            { period: '2016 – 2020', title: 'Junior Design & Development', desc: 'Contributed to designing user-friendly interfaces and supporting front-end development.' },
+            { period: 'Freelance', title: 'Mobile Developer — FASTGAK', desc: 'Built a feature-rich mobile app with React Native and Expo, backed by a Node.js/Express API: Google Sign-In and JWT auth, Stripe payments, Redux Toolkit state management, and automated email notifications.' },
+            { period: 'Internship', title: 'Frontend Developer — Ozitech', desc: 'Built an interactive cryptocurrency investment calculator in React that estimates returns across Bitcoin, Ethereum, Tether, and USDCoin, with a fully responsive UI.' },
+            { period: 'Hackathons', title: '2× Hackathon Winner', desc: 'Won hackathons in 2024 and 2025, building working products under tight deadlines as part of a team.' },
+            { period: 'Community', title: 'Member — SCA UNILAG', desc: 'Active member of the SCA UNILAG tech community, helping students learn, collaborate, and grow together.' },
           ].map((e) => (
             <div className="exp-box" key={e.title}>
               <p className="service-title">{e.period}: <span>{e.title}</span></p>
@@ -789,11 +729,11 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
       return (
         <>
           {[
-            { category: 'Backend', tags: ['Java', 'Spring Boot 3', 'Spring Cloud', 'Spring Security', 'Quarkus', 'REST APIs', 'Microservices', 'RabbitMQ', 'JWT', 'Flyway'] },
+            { category: 'Backend', tags: ['Java', 'Spring Boot 3', 'Spring Cloud', 'Spring Security', 'C#', '.NET', 'ASP.NET Core', 'Quarkus', 'REST APIs', 'Microservices', 'RabbitMQ', 'JWT', 'Flyway'] },
             { category: 'Mobile', tags: ['Flutter', 'Dart', 'GetX', 'Provider', 'Bloc/Cubit'] },
-            { category: 'Databases', tags: ['PostgreSQL', 'MySQL', 'H2'] },
-            { category: 'DevOps & Tools', tags: ['Docker', 'Maven', 'Git', 'GitHub', 'Postman', 'IntelliJ IDEA'] },
-            { category: 'Frontend', tags: ['React', 'Next.js', 'Vite', 'Tailwind CSS'] },
+            { category: 'Databases', tags: ['PostgreSQL', 'Npgsql', 'MySQL', 'H2'] },
+            { category: 'Cloud & DevOps', tags: ['AWS (EC2, RDS, VPC, ALB)', 'Docker', 'Maven', 'Git', 'GitHub', 'Postman', 'IntelliJ IDEA'] },
+            { category: 'Frontend', tags: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS'] },
             { category: 'Other', tags: ['Python (DSA)', 'Node.js', 'OpenFeign', 'Resilience4J', 'Paystack API'] },
           ].map((group) => (
             <div className="skill-category" key={group.category}>
@@ -810,11 +750,11 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
       return (
         <>
           {[
-            { category: 'Backend', tags: ['Java', 'Spring Boot 3', 'Spring Cloud', 'Spring Security', 'Quarkus', 'REST APIs', 'Microservices', 'RabbitMQ', 'JWT', 'Flyway'] },
+            { category: 'Backend', tags: ['Java', 'Spring Boot 3', 'Spring Cloud', 'Spring Security', 'C#', '.NET', 'ASP.NET Core', 'Quarkus', 'REST APIs', 'Microservices', 'RabbitMQ', 'JWT', 'Flyway'] },
             { category: 'Mobile', tags: ['Flutter', 'Dart', 'GetX', 'Provider', 'Bloc/Cubit'] },
-            { category: 'Databases', tags: ['PostgreSQL', 'MySQL', 'H2'] },
-            { category: 'DevOps & Tools', tags: ['Docker', 'Maven', 'Git', 'GitHub', 'Postman', 'IntelliJ IDEA'] },
-            { category: 'Frontend', tags: ['React', 'Next.js', 'Vite', 'Tailwind CSS'] },
+            { category: 'Databases', tags: ['PostgreSQL', 'Npgsql', 'MySQL', 'H2'] },
+            { category: 'Cloud & DevOps', tags: ['AWS (EC2, RDS, VPC, ALB)', 'Docker', 'Maven', 'Git', 'GitHub', 'Postman', 'IntelliJ IDEA'] },
+            { category: 'Frontend', tags: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS'] },
             { category: 'Other', tags: ['Python (DSA)', 'Node.js', 'OpenFeign', 'Resilience4J', 'Paystack API'] },
           ].map((group) => (
             <div className="skill-category" key={group.category}>
@@ -822,27 +762,6 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
               <div className="skill-tag-row">
                 {group.tags.map((tag) => <span key={tag} className="skill-tag">{tag}</span>)}
               </div>
-            </div>
-          ))}
-        </>
-      );
-
-    case 'communication':
-      return (
-        <>
-          {[
-            { name: 'English', pct: 95 },
-            { name: 'Italian', pct: 70 },
-            { name: 'Hindi', pct: 80 },
-            { name: 'German', pct: 85 },
-            { name: 'French', pct: 95 },
-          ].map((s) => (
-            <div className="prog-skill" key={s.name}>
-              <div className="prog-skill-header">
-                <span className="prog-skill-name">{s.name}</span>
-                <span className="prog-skill-pct">[{s.pct}%]</span>
-              </div>
-              <DotBar percent={s.pct} />
             </div>
           ))}
         </>
@@ -869,7 +788,6 @@ const QUICK_REPLIES: Record<string, string[]> = {
   hobbies: ['About 👤', 'Skills 🛠️', 'Contact ✉️'],
   skills: ['Projects 🚀', 'About 👤', 'Contact ✉️'],
   programming: ['Projects 🚀', 'About 👤', 'Contact ✉️'],
-  communication: ['Skills 🛠️', 'About 👤', 'Contact ✉️'],
   home_scroll: ['About 👤', 'Projects 🚀', 'Contact ✉️'],
   unknown: ['About 👤', 'Projects 🚀', 'Contact ✉️'],
 };
@@ -969,7 +887,7 @@ function ContactForm({ onClose }: { onClose: () => void }) {
 // ============================================================
 // MAIN PAGE
 // ============================================================
-const PLACEHOLDER_TOPICS = ['About 👤', 'Projects 🚀', 'Skills 🛠️', 'Contact ✉️', 'Resume 📄', 'Education 🎓', 'Experience 💼', 'Awards 🏆', 'Hobbies 🎨', 'Programming 💻', 'Communication 💬'];
+const PLACEHOLDER_TOPICS = ['About 👤', 'Projects 🚀', 'Skills 🛠️', 'Contact ✉️', 'Resume 📄', 'Education 🎓', 'Experience 💼', 'Awards 🏆', 'Hobbies 🎨', 'Programming 💻'];
 
 const MENU_ITEMS = [
   { num: '01', label: 'Home', key: 'home' },
@@ -1145,7 +1063,7 @@ export default function FolioGPT() {
 
             {/* Profile */}
             <div className="profile-img-main">
-              <img src="/pic.png" alt="Thomson Onyedikachi" className="profile-avatar" />
+              <Image src="/pic.png" alt="Thomson Onyedikachi" className="profile-avatar" width={280} height={420} priority />
             </div>
 
             <h1 className="profile-name"> Thomson Onyedikachi</h1>
@@ -1163,7 +1081,7 @@ export default function FolioGPT() {
               <div key={msg.id} className={`message-row ${msg.from}`}>
                 {msg.from === 'bot' && (
                   <div className="bot-avatar">
-                    <img src="/pic.png" alt="Bot" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                    <Image src="/pic.png" alt="Bot" width={96} height={144} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
                   </div>
                 )}
                 <div className="message-content">
@@ -1195,7 +1113,7 @@ export default function FolioGPT() {
             {isTyping && (
               <div className="message-row bot">
                 <div className="bot-avatar">
-                  <img src="/pic.png" alt="Bot" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                  <Image src="/pic.png" alt="Bot" width={96} height={144} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
                 </div>
                 <div className="message-content">
                   <TypingIndicator />

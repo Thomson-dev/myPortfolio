@@ -926,7 +926,18 @@ html, body {
   display: block;
 }
 
+.project-img-top--contain {
+  max-height: none;
+  background: #fff;
+}
+
+.project-img-top--contain img {
+  height: auto;
+  object-fit: contain;
+}
+
 .project-card-v2-body {
+  min-width: 0;
   padding: 22px 24px 24px;
   display: flex;
   flex-direction: column;
@@ -965,6 +976,27 @@ html, body {
   font-size: 13px;
   color: var(--sub-text);
   line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.project-card-v2-highlights {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--sub-text);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.project-card-v2-highlights li {
+  list-style: disc;
+}
+
+.project-card-v2-highlights li::marker {
+  color: var(--accent, currentColor);
 }
 
 .project-thumb {

@@ -94,7 +94,7 @@ function getBotContent(type: string) {
     case 'hello':
       return 'Hello 👋 I Am Thomson.';
     case 'about':
-      return 'CS Student @ UNILAG · Backend Intern @ FlexiSAF · I craft microservices with Express.js/Spring Boot and mobile apps with Flutter.';
+      return 'CS Student @ UNILAG · I craft microservices with Express.js/Spring Boot and mobile apps with Flutter.';
     case 'services':
       return 'Experience innovative tools, smart strategies, and expert support—all designed to scale your business faster, smarter, and more efficiently than ever before.';
     case 'projects':
@@ -324,8 +324,9 @@ function DotBar({ percent }: { percent: number }) {
 // ============================================================
 type Project = {
   title: string; desc: string; role: string; year: string;
+  highlights?: string[];
   tech: string[]; liveUrl: string; githubUrl: string;
-  videoId?: string; portrait?: boolean; image?: string; icon: string; color: string; category: 'web' | 'mobile' | 'devops';
+  videoId?: string; portrait?: boolean; image?: string; imageContain?: boolean; icon: string; color: string; category: 'web' | 'mobile' | 'devops';
 };
 
 const ALL_PROJECTS: Project[] = [
@@ -383,11 +384,35 @@ const ALL_PROJECTS: Project[] = [
   },
   {
     category: 'devops',
-    title: 'AirSync',
-    desc: 'A distributed airline booking platform built as 7 independently deployable Spring Boot microservices, coordinated with Eureka service discovery and a centralized Spring Cloud Config server. Synchronous OpenFeign calls handle price validation and seat reservation, while async RabbitMQ events drive payments and notifications so a slow email never blocks a booking. Integrated real Paystack payments with verification, plus a scheduled engine that auto-cancels unpaid bookings and releases seats after a 10-minute window — confirmed working end-to-end with a real confirmation email after a full booking-and-payment flow.',
-    role: 'Backend Developer', year: '2025',
-    tech: ['Java 21', 'Spring Boot', 'Spring Cloud', 'RabbitMQ', 'PostgreSQL', 'Paystack', 'JWT'],
-    liveUrl: '#', githubUrl: 'https://github.com/Thomson-dev/Airsync', icon: '✈️', color: '#059669',
+    title: 'CineSeat',
+    desc: 'A full-stack movie reservation and scheduling system for managing cinemas, auditoriums, movies, showtimes, and concurrency-safe seat bookings.',
+    highlights: [
+      'Direct Npgsql data access (no ORM) with parameterized SQL for explicit control over transactions and row locks.',
+      'Overbooking prevented at the database level with a PostgreSQL partial unique index on confirmed seats plus FOR SHARE / FOR UPDATE locking inside ACID transactions.',
+      'Unique-violation errors (23505) translated into clean 409 Conflict API responses.',
+      'Audit-preserving cancellations via a composite foreign key with ON UPDATE CASCADE, with a 2-hour pre-showtime cutoff using server time.',
+      'Overlapping showtimes rejected by a temporal conflict check backed by a composite B-Tree index.',
+      'N+1 queries avoided with array_agg aggregation and single-JOIN hydration.',
+      'PBKDF2 password hashing and stateless JWT Bearer auth with User and Admin roles.',
+    ],
+    role: 'Full Stack Developer', year: '2025',
+    tech: ['.NET 10', 'ASP.NET Core', 'PostgreSQL', 'Npgsql', 'JWT', 'React', 'TypeScript', 'Vite'],
+    liveUrl: 'https://movie-reservation-frontend-eight.vercel.app/', githubUrl: 'https://github.com/Thomson-dev/MovieReservation',
+    videoId: '4lSEUkWsV5o', icon: '🎬', color: '#047857',
+  },
+  {
+    category: 'devops',
+    title: 'TaskFlow',
+    desc: 'A cloud-based collaborative task management application with user authentication, project management, task assignment, and progress tracking.',
+    highlights: [
+      'Custom three-tier AWS VPC with public and private subnets across two Availability Zones.',
+      'Containerized Docker services deployed on Amazon EC2 in private application subnets.',
+      'Amazon RDS for PostgreSQL in isolated private database subnets.',
+      'Application Load Balancer, NAT Gateway, route tables, and security groups to control access and keep backend resources off the public internet.',
+    ],
+    role: 'Full Stack / Cloud Developer', year: '2025',
+    tech: ['React', '.NET', 'ASP.NET Core', 'PostgreSQL', 'Docker', 'AWS EC2', 'AWS RDS', 'AWS VPC', 'ALB'],
+    liveUrl: '#', githubUrl: '#', image: '/project-taskflow.png', imageContain: true, icon: '✅', color: '#0F766E',
   },
   {
     category: 'devops',
@@ -443,7 +468,7 @@ function ProjectsPanel({ onSend: _onSend }: { onSend: (t: string) => void }) {
               />
             </div>
           ) : current.image ? (
-            <div className="project-img-top">
+            <div className={`project-img-top${current.imageContain ? ' project-img-top--contain' : ''}`}>
               <img src={current.image} alt={current.title} />
             </div>
           ) : (
@@ -458,6 +483,11 @@ function ProjectsPanel({ onSend: _onSend }: { onSend: (t: string) => void }) {
             </div>
             <p className="project-card-v2-role">{current.role}</p>
             <p className="project-card-v2-desc">{current.desc}</p>
+            {current.highlights && (
+              <ul className="project-card-v2-highlights">
+                {current.highlights.map(h => <li key={h}>{h}</li>)}
+              </ul>
+            )}
             <div className="project-tech-tags">
               {current.tech.map(t => <span key={t} className="project-tech-tag">{t}</span>)}
             </div>
@@ -515,7 +545,6 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
           <ul className="about-list">
             {[
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>, text: 'CS Student @ University of Lagos (UNILAG)' },
-              { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>, text: 'Backend Intern @ FlexiSAF' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>, text: 'Express js · Spring Boot · Microservices' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>, text: 'Flutter · Mobile Development' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M12 12v9"/></svg>, text: 'Open to Internships & Collaborations' },
@@ -1030,7 +1059,7 @@ export default function FolioGPT() {
 
             <h1 className="profile-name"> Thomson Onyedikachi</h1>
             <p className="sub-text-hero">
-              CS Student @ <span className="text-accent font-bold">UNILAG</span> &amp; Backend Intern @ <span className="text-secondary font-bold">FlexiSAF</span> — building microservices with Express.js/Spring Boot and mobile apps with Flutter.
+              CS Student @ <span className="text-accent font-bold">UNILAG</span> — building microservices with Express.js/Spring Boot and mobile apps with Flutter.
             </p>
             <h2 className="help-text">What can I help you?</h2>
           </section>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 
 // ============================================================
 // BOT DATA
@@ -94,7 +95,7 @@ function getBotContent(type: string) {
     case 'hello':
       return 'Hello 👋 I Am Thomson.';
     case 'about':
-      return 'CS Student @ UNILAG · I craft microservices with Express.js/Spring Boot and mobile apps with Flutter.';
+      return 'CS Student & Software Engineer @ UNILAG · I craft microservices with Express.js/Spring Boot and mobile apps with Flutter.';
     case 'services':
       return 'Experience innovative tools, smart strategies, and expert support—all designed to scale your business faster, smarter, and more efficiently than ever before.';
     case 'projects':
@@ -430,7 +431,90 @@ const CATEGORY_TABS: { key: Project['category']; label: string }[] = [
   { key: 'devops', label: 'Backend & DevOps' },
 ];
 
+// Tilt a card slightly in 3D toward the mouse cursor (mouse only, not touch).
+const TILT_MAX_DEG = 5;
+function handleTiltMove(e: React.PointerEvent<HTMLDivElement>) {
+  if (e.pointerType !== 'mouse') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const fx = (e.clientX - r.left) / r.width;   // 0 → 1 across the card
+  const fy = (e.clientY - r.top) / r.height;
+  el.style.setProperty('--ry', `${(fx - 0.5) * 2 * TILT_MAX_DEG}deg`);
+  el.style.setProperty('--rx', `${(0.5 - fy) * 2 * TILT_MAX_DEG}deg`);
+  el.style.setProperty('--gx', `${fx * 100}%`);
+  el.style.setProperty('--gy', `${fy * 100}%`);
+  el.classList.add('is-tilting');
+}
+function handleTiltLeave(e: React.PointerEvent<HTMLDivElement>) {
+  const el = e.currentTarget;
+  el.style.setProperty('--rx', '0deg');
+  el.style.setProperty('--ry', '0deg');
+  el.classList.remove('is-tilting');
+}
+
+function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  const [zoom, setZoom] = useState(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const ZOOM_MIN = 1, ZOOM_MAX = 4, ZOOM_STEP = 0.5;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === '+' || e.key === '=') setZoom(z => Math.min(ZOOM_MAX, z + ZOOM_STEP));
+      if (e.key === '-') setZoom(z => Math.max(ZOOM_MIN, z - ZOOM_STEP));
+      if (e.key === '0') setZoom(1);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  // Click the image: zoom in toward the clicked point, or reset when already zoomed.
+  const handleImageClick = (e: React.MouseEvent<HTMLImageElement>) => {
+    e.stopPropagation();
+    if (zoom > 1) { setZoom(1); return; }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const fx = (e.clientX - rect.left) / rect.width;
+    const fy = (e.clientY - rect.top) / rect.height;
+    const next = 2.5;
+    setZoom(next);
+    requestAnimationFrame(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      el.scrollLeft = fx * el.scrollWidth - el.clientWidth / 2;
+      el.scrollTop = fy * el.scrollHeight - el.clientHeight / 2;
+    });
+  };
+
+  return createPortal(
+    <div className="lightbox-overlay" role="dialog" aria-modal="true" aria-label={alt} onClick={onClose}>
+      <div className="lightbox-toolbar" onClick={e => e.stopPropagation()}>
+        <button className="lightbox-btn" onClick={() => setZoom(z => Math.max(ZOOM_MIN, z - ZOOM_STEP))} disabled={zoom <= ZOOM_MIN} aria-label="Zoom out">−</button>
+        <span className="lightbox-zoom">{Math.round(zoom * 100)}%</span>
+        <button className="lightbox-btn" onClick={() => setZoom(z => Math.min(ZOOM_MAX, z + ZOOM_STEP))} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in">+</button>
+        <button className="lightbox-btn" onClick={onClose} aria-label="Close">✕</button>
+      </div>
+      <div ref={scrollRef} className={`lightbox-scroll${zoom > 1 ? ' zoomed' : ''}`}>
+        <img
+          src={src}
+          alt={alt}
+          className="lightbox-img"
+          style={zoom > 1 ? { width: `${zoom * 100}%`, maxWidth: 'none', maxHeight: 'none' } : undefined}
+          onClick={handleImageClick}
+        />
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 function ProjectsPanel({ onSend: _onSend }: { onSend: (t: string) => void }) {
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
   const [activeTab, setActiveTab] = useState<Project['category']>('web');
   const [idx, setIdx] = useState(0);
 
@@ -457,7 +541,7 @@ function ProjectsPanel({ onSend: _onSend }: { onSend: (t: string) => void }) {
       </div>
 
       {current && (
-        <div className="project-card-v2">
+        <div className="project-card-v2" onPointerMove={handleTiltMove} onPointerLeave={handleTiltLeave}>
           {current.videoId ? (
             <div className={`project-video-top${current.portrait ? ' project-video-top--portrait' : ''}`}>
               <iframe
@@ -469,7 +553,13 @@ function ProjectsPanel({ onSend: _onSend }: { onSend: (t: string) => void }) {
             </div>
           ) : current.image ? (
             <div className={`project-img-top${current.imageContain ? ' project-img-top--contain' : ''}`}>
-              <img src={current.image} alt={current.title} />
+              <img
+                src={current.image}
+                alt={current.title}
+                className="project-img-zoomable"
+                onClick={() => setLightbox({ src: current.image!, alt: current.title })}
+              />
+              <span className="project-img-hint">Click to zoom</span>
             </div>
           ) : (
             <div className="project-thumb-top" style={{ background: `linear-gradient(135deg, ${current.color}80, ${current.color})` }}>
@@ -529,6 +619,7 @@ function ProjectsPanel({ onSend: _onSend }: { onSend: (t: string) => void }) {
           </button>
         </div>
       )}
+      {lightbox && <ImageLightbox src={lightbox.src} alt={lightbox.alt} onClose={() => setLightbox(null)} />}
     </>
   );
 }
@@ -544,7 +635,7 @@ function BotDetails({ type, projectIndex, onNextProject, onOpenForm, onSend }: B
           <p className="resp-subtitle">I craft microservices with Express js & Spring Boot and build mobile experiences with Flutter — bridging backend reliability with smooth frontend design.</p>
           <ul className="about-list">
             {[
-              { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>, text: 'CS Student @ University of Lagos (UNILAG)' },
+              { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>, text: 'CS Student & Software Engineer @ University of Lagos (UNILAG)' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>, text: 'Express js · Spring Boot · Microservices' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>, text: 'Flutter · Mobile Development' },
               { svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M12 12v9"/></svg>, text: 'Open to Internships & Collaborations' },
@@ -1059,7 +1150,7 @@ export default function FolioGPT() {
 
             <h1 className="profile-name"> Thomson Onyedikachi</h1>
             <p className="sub-text-hero">
-              CS Student @ <span className="text-accent font-bold">UNILAG</span> — building microservices with Express.js/Spring Boot and mobile apps with Flutter.
+              CS Student &amp; Software Engineer @ <span className="text-accent font-bold">UNILAG</span> — building microservices with Express.js/Spring Boot and mobile apps with Flutter.
             </p>
             <h2 className="help-text">What can I help you?</h2>
           </section>
